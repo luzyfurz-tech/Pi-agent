@@ -1059,14 +1059,13 @@ export default function App() {
   // Settings State
   const [agentMode, setAgentMode] = useState<"local" | "remote">(localStorage.getItem("agentMode") as any || "local");
   const [customHost, setCustomHost] = useState(localStorage.getItem("customHost") || "");
+  const [userApiKey, setUserApiKey] = useState(localStorage.getItem("geminiApiKey") || "");
   
   const scrollRef = useRef<HTMLDivElement>(null);
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const terminalRef = useRef<HTMLDivElement>(null);
   const xterm = useRef<Terminal | null>(null);
   const ws = useRef<WebSocket | null>(null);
-
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
 
   const appUrl = window.location.origin.replace(/^http/, "ws");
   const wsUrlWithSlash = appUrl.endsWith("/") ? appUrl : `${appUrl}/`;
@@ -1298,6 +1297,7 @@ export default function App() {
     setIsThinking(true);
 
     try {
+      const ai = new GoogleGenAI({ apiKey: userApiKey || process.env.GEMINI_API_KEY! });
       const response = await ai.models.generateContent({
         model: selectedModel,
         contents: currentInput,
@@ -1495,6 +1495,7 @@ export default function App() {
     setChatMessages((prev) => [...prev, { role: "assistant", content: "", timestamp: new Date() }]);
 
     try {
+      const ai = new GoogleGenAI({ apiKey: userApiKey || process.env.GEMINI_API_KEY! });
       const getPersonalityPrompt = () => {
         switch (personality) {
           case "hacker":
@@ -2080,6 +2081,39 @@ if __name__ == "__main__":
                             </button>
                           ))}
                         </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Gemini API Key (Override)</label>
+                        <div className="flex gap-2">
+                          <input 
+                            type="password" 
+                            value={userApiKey}
+                            onChange={(e) => setUserApiKey(e.target.value)}
+                            placeholder="Enter custom API key..."
+                            className="flex-1 bg-slate-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none focus:accent-border font-mono"
+                          />
+                          <button 
+                            onClick={() => {
+                              localStorage.setItem("geminiApiKey", userApiKey);
+                              alert("API Key updated successfully.");
+                            }}
+                            className="px-6 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase rounded-xl transition-all"
+                          >
+                            Save
+                          </button>
+                          <button 
+                            onClick={() => {
+                              setUserApiKey("");
+                              localStorage.removeItem("geminiApiKey");
+                              alert("API Key cleared. Using default.");
+                            }}
+                            className="px-6 bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs font-bold uppercase rounded-xl transition-all"
+                          >
+                            Clear
+                          </button>
+                        </div>
+                        <p className="text-[10px] text-slate-600 italic">Overrides the default environment key if provided.</p>
                       </div>
                     </div>
                   </section>
