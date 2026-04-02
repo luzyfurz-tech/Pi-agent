@@ -1,0 +1,10 @@
+Pi Agent Deployment Information
+
+App URL: https://ais-dev-p6paxuqdfirpyvlcdgcehl-44324667535.europe-west3.run.app
+Shared App URL: https://ais-pre-p6paxuqdfirpyvlcdgcehl-44324667535.europe-west3.run.app
+
+Deployment Instructions:
+1. Ensure the Node.js server is running on the Raspberry Pi (or the target host).
+2. The Pi Agent script (pi_agent.py) should be executed on the same device or a remote device that can reach the WebSocket server.
+3. Use the Settings menu in the web interface to configure the connection (Local or Remote).
+4. If using Remote mode, provide the custom host URL (e.g., http://your-pi-ip:3000).

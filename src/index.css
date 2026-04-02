@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-slate-950 text-slate-200 antialiased;
+  }
+
+  :root {
+    --accent: 129 140 248; /* indigo-400 */
+    --accent-foreground: 255 255 255; /* white */
+    --accent-glow: rgba(129, 140, 248, 0.2);
+  }
+
+  .theme-cyberpunk {
+    --accent: 129 140 248;
+    --accent-foreground: 255 255 255;
+    --accent-glow: rgba(129, 140, 248, 0.2);
+  }
+
+  .theme-ghost {
+    --accent: 45 212 191; /* teal-400 */
+    --accent-foreground: 0 0 0; /* black */
+    --accent-glow: rgba(45, 212, 191, 0.2);
+  }
+
+  .theme-minimal {
+    --accent: 255 255 255; /* white */
+    --accent-foreground: 0 0 0; /* black */
+    --accent-glow: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.accent-color {
+  color: rgb(var(--accent));
+}
+
+.accent-bg {
+  background-color: rgb(var(--accent));
+}
+
+.accent-foreground {
+  color: rgb(var(--accent-foreground));
+}
+
+.accent-border {
+  border-color: rgb(var(--accent));
+}
+
+.accent-glow {
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Pi-Agent Autonomous Command Center",
+  "description": "A secure, port-forward-free autonomous AI agent for Raspberry Pi with interactive terminal, file transfer, and a retro-futuristic GUI OS environment.",
+  "requestFramePermissions": []
+}
